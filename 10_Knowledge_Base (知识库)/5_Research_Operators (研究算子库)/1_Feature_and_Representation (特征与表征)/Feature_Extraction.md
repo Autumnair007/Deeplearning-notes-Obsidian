@@ -227,6 +227,10 @@ $$
 
 必须使用真实的 $H_p,W_p$，不能用 $\sqrt N$ 猜正方形；长宽不等、动态padding或滑动窗口都会让这个假设失败。
 
+**另一种读出：每个 token 预测一整个块。** 上面的操作得到每个 patch 一个向量，输出分辨率为块网格大小。若任务需要为块内每个位置给出独立预测，可以接一个线性层，把 $D$ 维 token 投为 $p_h p_w C_{out}$ 个数，然后恢复到细网格。以生成 $256\times256$ 图像的 DiT-XL/2 为例，在 $16\times16$ 个 token 上，每个 token 预测一个 $2\times2\times8$ 的块，最后得到 $[B,8,32,32]$。输出投影负责学出块内差异，重排只负责把每个数送到约定的位置。[DiT 的 FinalLayer](https://github.com/facebookresearch/DiT/blob/main/models.py#L125-L142) · [空间重排](https://github.com/facebookresearch/DiT/blob/main/models.py#L218-L231)
+
+可复用的坐标检查是：第 $rW_p+c$ 个 token 的块内位置 $(i,j)$ 应写入 $(r p_h+i,c p_w+j)$。设 token 按行扫描、块内按「行、列、通道」展平，可用 `reshape(B, H_p, W_p, p_h, p_w, C_out)`，再 `permute(0, 5, 1, 3, 2, 4)`，最后合并相邻高度轴和宽度轴。这个坐标式假设无重叠、无空隙地铺满目标网格。如果编码前补齐了图像边缘，拼块后要按原始高宽裁掉 padding。若现有骨干只输出粗网格特征，插值上采样无需预测块内参数；若 patch 重叠，要明确重合位置的加权或归一化方式。详见 [[DiT_paper_notes]]、[[DiT_code_notes]]。
+
 ### 13.4 位置编码插值不等于特征插值
 
 ViT改变输入分辨率时，常先对预训练位置编码插值，再运行Transformer；预测结束后还会对输出响应上采样。这是两个不同步骤：前者让编码器接受新token网格，后者把低分辨率预测恢复到原图。漏掉前者可能导致形状错误或位置先验失配，漏掉后者则无法得到像素输出。

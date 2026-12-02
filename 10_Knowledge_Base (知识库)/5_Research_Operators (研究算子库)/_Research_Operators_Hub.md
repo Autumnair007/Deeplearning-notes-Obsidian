@@ -56,6 +56,7 @@ CAM噪声大/伪标签不可靠
 | [[Cross_Modal_Alignment]] | 视觉单元怎样和文本、类别或另一视觉空间建立对应？ |
 | [[Multi_Level_Fusion]] | 多层、多尺度或多分支信息怎样合并？ |
 | [[Attention_and_Affinity_Refinement]] | 怎样修正token之间“谁应该和谁交互”的关系？ |
+| [[Conditional_Normalization_and_Residual_Gating]] | 怎样用每个样本的条件调节归一化特征，并控制残差分支的更新量？ |
 | [[Spatial_Propagation]] | 怎样把可靠种子沿空间关系扩散到完整物体？ |
 | [[Retrieval_and_Memory]] | 怎样用外部样本、视觉键值或参考集补充当前预测？ |
 
