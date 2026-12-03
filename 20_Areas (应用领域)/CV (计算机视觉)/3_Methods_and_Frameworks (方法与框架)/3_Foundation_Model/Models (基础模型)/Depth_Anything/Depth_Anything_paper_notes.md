@@ -9,7 +9,7 @@ tags:
   - dpt
   - depth-anything
   - zero-shot
-status: in-progress
+status: done
 model: Depth Anything
 venue: CVPR2024
 ---
