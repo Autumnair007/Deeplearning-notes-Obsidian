@@ -17,6 +17,7 @@ status: done
 - [语义分割模型](2_CV_Models%20%28%E6%A8%A1%E5%9E%8B%29/_Semantic_Segmentation_Index.md)
 - [弱监督语义分割](4_CV_Topics%20%28%E4%B8%93%E9%A2%98%E7%A0%94%E7%A9%B6%29/_WSSS_Hub.md)
 - [免训练分割](4_CV_Topics%20%28%E4%B8%93%E9%A2%98%E7%A0%94%E7%A9%B6%29/_TFS_Hub.md)
+- [视觉基础模型的知识迁移与利用方式](4_CV_Topics%20%28%E4%B8%93%E9%A2%98%E7%A0%94%E7%A9%B6%29/%E8%A7%86%E8%A7%89%E5%9F%BA%E7%A1%80%E6%A8%A1%E5%9E%8B%E7%9F%A5%E8%AF%86%E8%BF%81%E7%A7%BB%E4%B8%8E%E5%88%A9%E7%94%A8%E6%96%B9%E5%BC%8F%E4%B8%93%E9%A2%98.md)
 
 ---
 
