@@ -20,6 +20,7 @@ status: done
 - [3DGS：从前置知识理解三维高斯泼溅](3DGS_overview.md)：从坐标、投影和高斯出发，配合示意图理解表示、渲染、学习及其与三维分割的联系。
 - [单目深度估计：从一张照片的远近，到 Depth Anything](Monocular_Depth_Estimation_overview.md) 从投影、监督来源和经典模型入门，再按问题跳读 Depth Anything V1。
 - [目标检测完整流程](Object_Detection_overview.md) 用同一组边界框串起坐标、训练分配、推理去重、AP 评估和部署排查。
+- [视觉异常检测：从一张合格品照片到一幅异常热图](Visual_Anomaly_Detection_overview.md) 从装配板的划痕与漏装理解正常参照、局部热图，以及目标检测能提供的证据。
 
 ## 记录与升级
 
