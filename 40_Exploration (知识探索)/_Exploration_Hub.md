@@ -11,7 +11,7 @@ status: done
 
 - [仓库首页](../README.md)
 - [速览笔记模板](../00_Meta%20%28%E5%85%83%E6%95%B0%E6%8D%AE%29/overview_note_template.md)
-- [知识探索提示词](../00_Meta%20%28%E5%85%83%E6%95%B0%E6%8D%AE%29/Prompt/exploration_prompt.txt) 可直接提供主题或粘贴材料，生成带前置知识与配图的探索笔记。
+- [知识探索提示词](../00_Meta%20%28%E5%85%83%E6%95%B0%E6%8D%AE%29/Prompt/exploration_promptV2.txt) 可直接提供主题或粘贴材料，生成带前置知识与配图的探索笔记。
 - [知识库总览](../10_Knowledge_Base%20%28%E7%9F%A5%E8%AF%86%E5%BA%93%29/_Knowledge_Base_Hub.md)
 - [应用领域总览](../20_Areas%20%28%E5%BA%94%E7%94%A8%E9%A2%86%E5%9F%9F%29/_Areas_Hub.md)
 
