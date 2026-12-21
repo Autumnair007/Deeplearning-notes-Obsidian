@@ -13,6 +13,7 @@ status: "done"
 - [仓库首页](../README.md)
 - [计算机视觉](CV%20%28%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%A7%86%E8%A7%89%29/_CV_Hub.md)
 - [自然语言处理](NLP%20%28%E8%87%AA%E7%84%B6%E8%AF%AD%E8%A8%80%E5%A4%84%E7%90%86%29/_NLP_Hub.md)
+- [智能体研究（Agents）](NLP%20(自然语言处理)/2_Agents%20(智能体)/_Agents_Hub.md)
 - [项目实践](../30_Projects%20%28%E9%A1%B9%E7%9B%AE%E5%AE%9E%E8%B7%B5%29/_Projects_Hub.md)
 
 ---

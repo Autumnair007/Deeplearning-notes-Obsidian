@@ -11,6 +11,7 @@ status: "done"
 ## 常用入口
 
 - [应用领域总览](../_Areas_Hub.md)
+- [智能体研究（Agents）](2_Agents%20(智能体)/_Agents_Hub.md)
 - [注意力机制](../../10_Knowledge_Base%20%28%E7%9F%A5%E8%AF%86%E5%BA%93%29/3_DL_Core_Concepts%20%28%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%29/attention_mechanism%28%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%9C%BA%E5%88%B6%29.md)
 - [Transformer](../../10_Knowledge_Base%20%28%E7%9F%A5%E8%AF%86%E5%BA%93%29/4_DL_Models_And_Mechanisms%20%28%E6%A8%A1%E5%9E%8B%E4%B8%8E%E6%9C%BA%E5%88%B6%29/Transformer/transformer_notes.md)
 - [Word2Vec](../../10_Knowledge_Base%20%28%E7%9F%A5%E8%AF%86%E5%BA%93%29/4_DL_Models_And_Mechanisms%20%28%E6%A8%A1%E5%9E%8B%E4%B8%8E%E6%9C%BA%E5%88%B6%29/Word2Vec%28%E8%AF%8D%E5%90%91%E9%87%8F%29/word2vec_notes.md)

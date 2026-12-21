@@ -164,13 +164,15 @@ status 仅表示整理进度，不因篇幅重判既有状态；新增核心卡�
 
 七、模型分工与核查
 
-以质量为优先，可根据任务特点使用 subagent （数量不限，确保质量，可以使用完一个subagent开启新的subagent确保上下文不会影响工作）并行完成工作：
+主模型默认使用 GPT-6.3 Astra High，以当前会话实际模型为准。所有 subagent 必须使用 GPT-6.3 Astra High。
+主会话只担任组长，负责拆分任务、派工、协调进度和汇报结果。所有具体工作（含整合与复核）均交给 subagent。无法按要求派工时，如实说明原因，主会话不接手。
+需要搜索论文时，子代理使用 alphaXiv 插件，按主题检索用 `discover_papers`，按标题或方法名查找用 `lookup_paper`。
 
-- 翻译、排版、资料整理等交给 GPT-6.2 Sol High。
-- 方法理解、核心源码阅读、张量与 PyTorch 实现分析交给 GPT-6.2 Astra High 或更高分析能力的模型。可以安排一名独立高能力 subagent 重点负责工程笔记和算子提炼。
-- 完成后至少安排两名新的 GPT-6.2 Sol High subagent 检查翻译完整性、论文笔记的原文保留和 Markdown 质量；核心工程结论由 GPT-6.2 Astra High 或更高分析能力复核。
+以质量为优先，按任务特点安排 subagent 并行工作，数量不限，可按需启用新的 subagent 以避免上下文干扰。
 
-如果当前环境不支持指定模型或 subagent，就用实际可用的能力完成任务，并如实说明。
+- 翻译、排版、资料整理等交给 subagent。
+- 方法理解、核心源码阅读、张量与 PyTorch 实现分析交给 subagent。可以安排一名独立的 subagent 重点负责工程笔记和算子提炼。
+- 完成后至少安排两名新的 subagent 检查翻译完整性、论文笔记的原文保留和 Markdown 质量；核心工程结论由 subagent 复核。
 
 八、交付与最终要求
 

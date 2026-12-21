@@ -77,6 +77,7 @@ CAM噪声大/伪标签不可靠
 |---|---|
 | [[Efficient_Adaptation]] | 冻结大骨干时，只训练哪些轻量参数？ |
 | [[Prompt_Construction]] | 类别名称怎样扩写、集成并变成更好的文本锚点？ |
+| [[Prompt_Construction#9.5 ReAct 案例｜把环境观察写回下一轮提示]] | 怎样让下一次决策读到动作的真实结果，并在裁剪历史时保留当前任务？ |
 | [[Background_and_Unknown_Handling]] | 怎样显式建模背景、未知类和拒识区域？ |
 
 ## 3. 阅读一页时固定检查什么
@@ -186,6 +187,7 @@ Efficient_Adaptation & Distillation ─→ constrain how the whole chain is trai
 
 ## 9. 当前范围说明
 
+- 语言智能体的交互式提示见 [[ReAct_paper_notes]] 和 [[ReAct_code_notes]]。
 - 弱监督：[[CLIP-ES_paper_notes]]、[[ComCD_paper_notes]]、[[DiCLIP_paper_notes]]、[[ExCEL_paper_notes]]、[[MCTformer_paper_notes]]、[[POT_paper_notes]]、[[S2C_paper_notes]]、[[SSR_paper_notes]]、[[TokenMasking_paper_notes]]、[[UGRL_paper_notes]]、[[VDA_paper_notes]]、[[WeCLIP_paper_notes]]、[[WeCLIP+_paper_notes]]。
 - 开放词汇：[[CLIPer_paper_notes]]、[[CorrCLIP_paper_notes]]、[[OpenSeg_paper_notes]]、[[ReME_paper_notes]]、[[Talk2DINO_paper_notes]]、[[Trident_paper_notes]]。
 - 经典与基础分割对照：[[fcn_notes]]、[[deeplabv3+_notes]]、[[upernet_notes]]、[[segformer_notes]]、[[maskformer_notes]]、[[mask2former_notes]]、[[sam_notes]]。

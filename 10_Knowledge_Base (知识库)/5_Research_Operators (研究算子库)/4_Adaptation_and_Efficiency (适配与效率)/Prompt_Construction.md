@@ -242,7 +242,7 @@ $$
 
 若用 `max`，语义是“任一属性命中即可”；若用 log-sum-exp，则是平滑最大值。两者适合多外观原型，但也更容易被一个错误高响应属性支配，需报告每个提示的命中频率。
 
-## 9. 官方仓库静态分析：DiCLIP 的提示集成
+## 9. 官方仓库静态分析：DiCLIP 的提示集成与 ReAct 的逐轮提示
 
 - 官方仓库：[zwyang6/DiCLIP](https://github.com/zwyang6/DiCLIP)
 - 阅读 commit：[`1c3f6ff7d4fde2afff32d527d78b28d119583602`](https://github.com/zwyang6/DiCLIP/tree/1c3f6ff7d4fde2afff32d527d78b28d119583602)
@@ -306,6 +306,28 @@ prompt_templates=['a clean origami {}.']
 - 代码先逐提示归一化、平均后再归一化，和“逐提示相似度平均”不是同一实现。
 - 主模型随后还用视觉缓存和 feature surgery 生成 CAM，因此最终结果不能被解释为单模板余弦相似度的直接输出。
 
+### 9.5 ReAct 案例｜把环境观察写回下一轮提示
+
+源码来自 [ysymyth/ReAct 的固定版本](https://github.com/ysymyth/ReAct/tree/6bdb3a1fd38b8188fc7ba4102969fe483df8fdc9)。
+
+前面把一组提示压成视觉分类用的文本向量。交互式任务里，提示还可以承担另一种工作。比如智能体执行了“打开冰箱”，它下一步该去拿苹果还是换个地方找，取决于这次实际看见了什么。要让这条观察影响下一次决策，就得让模型在生成动作后停下来，等环境回话。
+
+在 [[ReAct_paper_notes]] 的多跳问答中，模型要根据上一次查到的实体选择下一条查询。[`webthink`](https://github.com/ysymyth/ReAct/blob/6bdb3a1fd38b8188fc7ba4102969fe483df8fdc9/hotpotqa.ipynb#L91-L109) 先用 `stop` 把生成截在观察标记处，取出动作交给 [`WikiEnv.step`](https://github.com/ysymyth/ReAct/blob/6bdb3a1fd38b8188fc7ba4102969fe483df8fdc9/wikienv.py#L124-L160)。拿到结果后，程序执行下面两行。
+
+```python
+step_str = f"Thought {i}: {thought}\nAction {i}: {action}\nObservation {i}: {obs}\n"
+prompt += step_str
+```
+
+第一行把模型生成的思考与动作、环境提供的观察排成一个完整回合。第二行沿时间顺序追加字符串。输入是旧提示和三段文本，输出是更新后的提示。只有任务尚未结束且仍有剩余轮次，程序才会把它交给模型。终止时记录的得分可以留作分析，模型不会再据此选动作。长任务还可以像 [`alfworld_run`](https://github.com/ysymyth/ReAct/blob/6bdb3a1fd38b8188fc7ba4102969fe483df8fdc9/alfworld.ipynb#L91-L109) 一样，每轮只生成一行动作，允许模型自己选择何时插入思考。
+
+> [!note] 我的理解｜给一条轨迹留多少位置
+> 假设模型的上下文窗口是 4,096 个 token，为本次生成预留 256 个，固定规则、示例、本题要求和下一步标记合计 1,440 个，历史还可用 2,400 个。若从旧至新的三轮分别占 900、1,050、600 个，保留最近两轮就能放下。实际实现时要把分隔符也算进去，并对拼好的输入重新分词核对。这个预算是演算示例。
+>
+> [WebShop 源码](https://github.com/ysymyth/ReAct/blob/6bdb3a1fd38b8188fc7ba4102969fe483df8fdc9/WebShop.ipynb#L338-L366) 用字符数截取历史末尾，保留了示例，却可能切掉历史开头的本次任务。自己实现时，可将任务要求和仍然有效的约束固定下来，历史按完整回合从旧到新删减。若旧观察中的某个实体后面还要用，先单独保留它和来源。
+
+调试时可以在相同的任务与动作后，分别回放“冰箱里有苹果”和“冰箱是空的”两条观察。先比对下一轮实际送出的提示，确认两者都保留了原任务、各自只带对应的观察，再检查模型会不会据此调整行动。这样能分清信息在拼接时丢失，还是模型读到了却没有利用。四个环境的完整调用关系见 [[ReAct_code_notes]]。
+
 ## 10. 选型指南
 
 | 当前症状 | 优先考虑 | 先检查或不值得做的情况 |
@@ -323,6 +345,7 @@ prompt_templates=['a clean origami {}.']
 
 ## 11. 论文与源码索引
 
+- [[ReAct_paper_notes]]、[[ReAct_code_notes]] 记录交互式提示的生成边界、执行结果与历史截取，见 [[Prompt_Construction#9.5 ReAct 案例｜把环境观察写回下一轮提示]]。
 - [[CLIP-ES_paper_notes]]：多标签 WSSS 中提示锐度、单模板选择、同义词与类别相关背景集。
 - [[ExCEL_paper_notes]]：细粒度视觉属性如何服务 patch—文本语义丰富。
 - [[VDA_paper_notes]]：属性原型的概率建模与动态视觉描述组装。
