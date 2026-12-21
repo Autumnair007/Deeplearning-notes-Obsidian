@@ -1,3 +1,7 @@
+以下各段提示词共用的 Markdown 规则（单独使用时也适用）
+为避免 Obsidian 加粗失效，正文中加粗结束符 `**` 与同一行后续文字或标点之间必须留一个半角空格，如 `这里把**智能体（Agent）** 理解为围绕目标采取行动的系统。`。行尾不补空格，代码、公式和链接内部语法保持原样。
+所有新建的 `.md` 文件默认在开头的 YAML Frontmatter 中写入 `status: todo`。此规则优先于参考模板或项目规范中的旧默认值。更新旧文件时保留原有状态。译文、代码笔记等无需完整卡片时只写 status。仅输出正文片段时不加 YAML。
+
 正常说话prompt：
 请你在写输出内容或者生成文件写文字时正常说话，不要一句话一段。
 
@@ -147,6 +151,8 @@
     如果笔记对应特定论文或模型，必须在 venue 属性中填写发表会议或期刊的简称加年份，例如 CVPR2025、AAAI2026、TPAMI2025。不要使用 year 属性，也不要将会议、期刊或年份写入 tags。
 4.  Model (模型全称):
       如果是论文笔记，请在 model 字段填写模型全称或论文中提出的主要方法名称。
+5.  Status (整理进度)
+    新建 `.md` 默认写入 `status: todo`，已有状态原样保留。
 我只需要 YAML 卡片的内容，不需要任何解释或其他文本！
 “信息卡片”的模板和示例
 基础模板
@@ -154,7 +160,7 @@
 ---
 type: ""        # code-note, paper-note, concept-note, project-summary
 tags: []        # cv, nlp, transformer, semantic-segmentation 等
-status: "todo"  # todo, in-progress, done (默认 done)
+status: todo    # todo, in-progress, done (默认 todo)
 ---
 ```
 **示例1：一篇“知识原子”笔记 (`Transformer.md`)**
@@ -162,7 +168,7 @@ status: "todo"  # todo, in-progress, done (默认 done)
 ---
 type: "concept-note"
 tags: [nlp, sequence-model, attention, transformer]
-status: "done"
+status: todo
 venue: NeurIPS2017
 ---
 ```
@@ -171,7 +177,7 @@ venue: NeurIPS2017
 ---
 type: "paper-note"
 tags: [cv, image-classification, vit, transformer, fully-supervised]
-status: "done"
+status: todo
 model: "Vision Transformer"
 venue: ICLR2021
 ---
@@ -181,7 +187,7 @@ venue: ICLR2021
 ---
 type: "project-summary"
 tags: [cv, pytorch, cifar10, image-classification, resnet]
-status: "in-progress"
+status: todo
 related_models: [ViT, ResNet]
 summary: "ResNet18在CIFAR10上的复现与训练总结"
 ---

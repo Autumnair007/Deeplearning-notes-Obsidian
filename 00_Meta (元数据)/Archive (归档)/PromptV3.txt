@@ -18,6 +18,9 @@
 
 能访问工作区时，直接创建或更新最终 Markdown 文件；图片沿用仓库原有资源目录与链接习惯。不需要创建临时工程、复现脚本或其他无关文件。上述内容在同一次任务中完成。
 
+所有新建的 `.md` 文件默认在开头的 YAML Frontmatter 中写入 `status: todo`。此规则优先于参考模板或项目规范中的旧默认值。更新旧文件时保留原有状态。新建译文和代码笔记也要写 status，其他字段可选。
+为避免 Obsidian 加粗失效，正文中加粗结束符 `**` 与同一行后续文字或标点之间必须留一个半角空格，如 `这里把**智能体（Agent）** 理解为围绕目标采取行动的系统。`。行尾不补空格，代码、公式和链接内部语法保持原样。
+
 二、仓库与写作风格参考
 
 我的笔记仓库：
@@ -44,7 +47,7 @@ https://github.com/Autumnair007/Deeplearning-notes-Obsidian
 
 公式保留原本的符号、运算关系和编号：行内 `$...$`，独立公式 `$$...$$`，原文有编号时保留 `\tag{n}`。公式块、表格与正文之间适当空行，保证 Obsidian 正常渲染。
 
-`Translation.md` 只包含忠实翻译和客观图片解释，不加入个人理解、代码分析或额外推导。
+`Translation.md` 的正文只包含忠实翻译和客观图片解释，不加入个人理解、代码分析或额外推导。
 
 四、第二份：论文精读笔记（paper_notes）
 
@@ -54,12 +57,12 @@ https://github.com/Autumnair007/Deeplearning-notes-Obsidian
 
 Method 之后的 Experiments、Discussion、Conclusion 和 Appendix 可以选择主要结果、重要消融与讨论。被选中的原文段落仍应保持 Translation 中的译文内容；全文保留在 Translation。
 
-文件开头提供论文网址、本地 PDF 链接、相关基础笔记的 Obsidian 双链和符合现有仓库习惯的 YAML Frontmatter，例如：
+在 YAML Frontmatter 后的正文开头提供论文网址、本地 PDF 链接和相关基础笔记的 Obsidian 双链。论文精读笔记的 YAML 示例：
 
 ---
 type: paper-note
 tags: [cv, semantic-segmentation, ...]
-status: in-progress
+status: todo
 model: 方法名
 venue: 会议或期刊简称加年份
 ---
@@ -137,7 +140,7 @@ venue: 会议或期刊简称加年份
 - 一种 Query / Decoder 的组织方式；
 - 一种把 token 重新排列成空间预测的做法。
 
-告诉我这个写法的关键输入输出、依赖什么前提，以及换到另一个模型时通常需要改动哪些部分。必要时可提供一小段**简化的可复用 PyTorch 示例**，与作者原始源码分开标注，帮助我以后复制思路、修改自己的模型。
+告诉我这个写法的关键输入输出、依赖什么前提，以及换到另一个模型时通常需要改动哪些部分。必要时可提供一小段**简化的可复用 PyTorch 示例** ，与作者原始源码分开标注，帮助我以后复制思路、修改自己的模型。
 
 如果某个 loss、`detach`、`no_grad` 或训练/推理分支对核心方法的运作至关重要，也应解释；但不需要为了覆盖训练流程而逐项检查优化器、学习率、训练轮数或完整评估流程。
 
