@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="515" viewBox="0 0 660 515" role="img" aria-labelledby="title desc">
+  <title id="title">一次迭代中，PPO 和 GRPO 如何计算优势？</title>
+  <desc id="desc">常见的 PPO 示例把 KL 惩罚折入奖励后用 GAE 估计优势。结果监督的 GRPO 对同题轨迹得分标准化，并在策略目标中加入 KL 正则。</desc>
+  <style>
+    text { font: 16px "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; fill: #192f46 }
+    .heading { font-size: 21px; font-weight: bold }
+    .note { font-size: 15px; fill: #435a72 }
+    .strong { font-weight: bold }
+    .code { font: 16px Consolas, Menlo, monospace }
+    .blue { fill: #164eaa }
+    .green { fill: #04695f }
+    .muted { fill: #52657a }
+    .line { stroke: #cddae6; fill: none }
+  </style>
+  <rect x="1" y="1" width="658" height="513" rx="12" fill="#fff" stroke="#cddae6"/>
+  <text x="24" y="36" class="heading">一次迭代中，PPO 和 GRPO 如何计算优势？</text>
+  <text x="24" y="64" class="note">示例采用终局判分。两条路线都记录旧策略的对数概率，保留观察并标记损失掩码。</text>
+  <rect x="20" y="84" width="300" height="355" rx="8" fill="#edf4ff"/>
+  <rect x="340" y="84" width="300" height="355" rx="8" fill="#e6f6f2"/>
+  <g text-anchor="middle">
+    <text x="170" y="114" class="blue strong">PPO · 价值模型估计基线</text>
+    <text x="490" y="114" class="green strong">GRPO · 同题得分均值作基线</text>
+    <path class="line" d="M36 128H304 M356 128H624 M36 211H304 M356 211H624 M36 294H304 M356 294H624 M36 377H304 M356 377H624"/>
+
+    <!-- Rollouts and task rewards -->
+    <text x="170" y="154" class="blue strong">采样与判分</text>
+    <text x="170" y="178">旧策略采集轨迹，按答案判分。</text>
+    <text x="170" y="199">本例把 KL 惩罚折入逐词元奖励。</text>
+    <text x="490" y="154" class="green strong">采样与判分</text>
+    <text x="490" y="178">旧策略对同一题采集 4 条轨迹。</text>
+    <text x="490" y="199">按答案判分，得到 [1, 1, 0, 0]。</text>
+
+    <!-- Estimates for policy updates -->
+    <text x="170" y="237" class="blue strong">计算逐词元优势</text>
+    <text x="170" y="261">Critic 根据各前缀估计未来回报。</text>
+    <text x="170" y="282">GAE 结合奖励和估值反向递推。</text>
+    <text x="490" y="237" class="green strong">计算每条轨迹的优势</text>
+    <text x="490" y="261">均值与总体标准差均为 0.5。</text>
+    <text x="490" y="282">标准化后约为 [+1, +1, −1, −1]。</text>
+
+    <text x="170" y="320" class="blue strong">更新 Actor 和 Critic</text>
+    <text x="170" y="344">Actor 按各词元的优势优化策略。</text>
+    <text x="170" y="365">Critic 拟合回报目标。</text>
+    <text x="490" y="320" class="green strong">只更新 Actor</text>
+    <text x="490" y="344">同一轨迹的生成词元共享优势。</text>
+    <text x="490" y="365">本例在策略目标中加入 KL 正则。</text>
+
+    <text x="170" y="403" class="blue strong">额外开销</text>
+    <text x="170" y="425">价值估计与 Critic 训练</text>
+    <text x="490" y="403" class="green strong">额外开销</text>
+    <text x="490" y="425">同题多次采样与环境交互</text>
+  </g>
+  <text x="24" y="469">截断项比较当前策略与本轮采样策略。KL 项比较策略与冻结的参考策略。</text>
+  <text x="24" y="494">一轮更新结束后，同步 Actor 权重，再采集下一批轨迹。</text>
+</svg>

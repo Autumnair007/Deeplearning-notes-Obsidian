@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="378" viewBox="0 0 660 378" role="img" aria-labelledby="title desc">
+  <title id="title">同一组概率，top-p 和 min-p 各保留哪些词元？</title>
+  <desc id="desc">示例中，top-p 取 0.85 保留 A、B、C，min-p 取 0.40 保留 A、B。两个方法分别应用后再归一化。</desc>
+  <style>
+    text { font: 16px "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; fill: #192f46 }
+    .heading { font-size: 21px; font-weight: bold }
+    .note { font-size: 15px; fill: #435a72 }
+    .strong { font-weight: bold }
+    .code { font: 16px Consolas, Menlo, monospace }
+    .blue { fill: #164eaa }
+    .green { fill: #04695f }
+    .muted { fill: #52657a }
+    .line { stroke: #cddae6; fill: none }
+  </style>
+  <rect x="1" y="1" width="658" height="376" rx="12" fill="#fff" stroke="#cddae6"/>
+  <text x="24" y="36" class="heading">同一组概率，top-p 和 min-p 各保留哪些词元？</text>
+  <text x="24" y="64" class="note">A 至 E 是同一位置的五个候选，按概率降序排列。数值为教学示例。</text>
+  <g text-anchor="middle">
+    <text x="54" y="104" class="strong">词元</text>
+    <text x="180" y="104" class="strong">筛选前</text>
+    <text x="366" y="104" class="blue strong">top-p = 0.85</text>
+    <text x="550" y="104" class="green strong">min-p = 0.40</text>
+    <text x="180" y="128" class="note">原始概率</text>
+    <text x="366" y="128" class="note">累计达到 85%</text>
+    <text x="550" y="128" class="note">单项至少为 20%</text>
+  </g>
+  <path class="line" d="M24 141H636M24 305H636"/>
+  <!-- The three columns have the same scale, 1.6 px per percentage point. -->
+  <g transform="translate(0 166)">
+    <text x="54" text-anchor="middle" class="strong">A</text>
+    <rect x="106" y="-13" width="80" height="13" rx="2" fill="#70869e"/>
+    <text x="258" text-anchor="end">50%</text>
+    <rect x="289" y="-13" width="88.89" height="13" rx="2" fill="#3265ba"/>
+    <text x="455" text-anchor="end" class="blue">55.6%</text>
+    <rect x="469" y="-13" width="106.67" height="13" rx="2" fill="#098476"/>
+    <text x="635" text-anchor="end" class="green">66.7%</text>
+  </g>
+  <g transform="translate(0 197)">
+    <text x="54" text-anchor="middle" class="strong">B</text>
+    <rect x="106" y="-13" width="40" height="13" rx="2" fill="#70869e"/>
+    <text x="258" text-anchor="end">25%</text>
+    <rect x="289" y="-13" width="44.44" height="13" rx="2" fill="#3265ba"/>
+    <text x="455" text-anchor="end" class="blue">27.8%</text>
+    <rect x="469" y="-13" width="53.33" height="13" rx="2" fill="#098476"/>
+    <text x="635" text-anchor="end" class="green">33.3%</text>
+  </g>
+  <g transform="translate(0 228)">
+    <text x="54" text-anchor="middle" class="strong">C</text>
+    <rect x="106" y="-13" width="24" height="13" rx="2" fill="#70869e"/>
+    <text x="258" text-anchor="end">15%</text>
+    <rect x="289" y="-13" width="26.67" height="13" rx="2" fill="#3265ba"/>
+    <text x="455" text-anchor="end" class="blue">16.7%</text>
+    <text x="635" text-anchor="end" class="note">剔除</text>
+  </g>
+  <g transform="translate(0 259)">
+    <text x="54" text-anchor="middle" class="strong">D</text>
+    <rect x="106" y="-13" width="11.200000000000001" height="13" rx="2" fill="#70869e"/>
+    <text x="258" text-anchor="end">7%</text>
+    <text x="455" text-anchor="end" class="note">剔除</text>
+    <text x="635" text-anchor="end" class="note">剔除</text>
+  </g>
+  <g transform="translate(0 290)">
+    <text x="54" text-anchor="middle" class="strong">E</text>
+    <rect x="106" y="-13" width="4.800000000000001" height="13" rx="2" fill="#70869e"/>
+    <text x="258" text-anchor="end">3%</text>
+    <text x="455" text-anchor="end" class="note">剔除</text>
+    <text x="635" text-anchor="end" class="note">剔除</text>
+  </g>
+  <text x="28" y="331" class="blue strong">top-p</text>
+  <text x="100" y="331">前两项合计 75%，加上 C 达到 90%。A 的新概率为 50 ÷ 90 ≈ 55.6%。</text>
+  <text x="28" y="359" class="green strong">min-p</text>
+  <text x="100" y="359">阈值为 50% × 0.40 = 20%。只保留 A、B，A 的新概率约为 66.7%。</text>
+</svg>

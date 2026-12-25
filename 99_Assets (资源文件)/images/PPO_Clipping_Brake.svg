@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="355" viewBox="0 0 660 355" role="img" aria-labelledby="title desc">
+  <title id="title">概率比超过阈值后，哪一侧的目标变平？</title>
+  <desc id="desc">取截断半径 0.2，优势为 +1 时目标是概率比与 1.2 的较小值，优势为 −1 时目标是负概率比与 −0.8 的较小值。</desc>
+  <style>
+    text { font: 16px "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; fill: #192f46 }
+    .heading { font-size: 21px; font-weight: bold }
+    .note { font-size: 15px; fill: #435a72 }
+    .strong { font-weight: bold }
+    .code { font: 16px Consolas, Menlo, monospace }
+    .blue { fill: #164eaa }
+    .green { fill: #04695f }
+    .muted { fill: #52657a }
+    .line { stroke: #cddae6; fill: none }
+  </style>
+  <rect x="1" y="1" width="658" height="353" rx="12" fill="#fff" stroke="#cddae6"/>
+  <text x="24" y="36" class="heading">概率比超过阈值后，哪一侧的目标变平？</text>
+  <text x="24" y="65" class="note">横轴为新旧概率比 ρ，纵轴为单词元目标值。取 ε = 0.2，虚线表示未截断的延长线。</text>
+
+  <!-- Each plot spans 0.5 to 1.5 in x and one unit in y. -->
+  <g transform="translate(74 129)">
+    <text x="110" y="-24" text-anchor="middle" class="blue strong">正优势 +1　min(ρ, 1.2)</text>
+    <rect x="154" y="0" width="66" height="160" fill="#edf4ff"/>
+    <path class="line" d="M66 0V160 M110 0V160 M154 0V160 M0 48H220 M0 80H220 M0 112H220"/>
+    <path d="M0 0V160H220" stroke="#52657a" fill="none"/>
+    <path d="M154 48L220 0" stroke="#718498" stroke-width="2" stroke-dasharray="5 4"/>
+    <path d="M0 160L154 48H220" stroke="#164eaa" fill="none" stroke-width="3.5"/>
+    <circle cx="154" cy="48" r="4" fill="#164eaa"/>
+    <g text-anchor="end" class="ticks">
+      <text x="-10" y="53" class="blue">+1.2</text>
+      <text x="-10" y="85">+1.0</text>
+      <text x="-10" y="117">+0.8</text>
+    </g>
+    <g text-anchor="middle">
+      <text x="66" y="181">0.8</text>
+      <text x="110" y="181">1.0</text>
+      <text x="154" y="181" class="blue strong">1.2</text>
+      <text x="232" y="165">ρ</text>
+      <text x="110" y="208" class="blue strong">ρ &gt; 1.2 时，目标保持 +1.2</text>
+    </g>
+  </g>
+
+  <g transform="translate(394 129)">
+    <text x="110" y="-24" text-anchor="middle" class="green strong">负优势 −1　min(−ρ, −0.8)</text>
+    <rect x="0" y="0" width="66" height="160" fill="#e6f6f2"/>
+    <path class="line" d="M66 0V160 M110 0V160 M154 0V160 M0 48H220 M0 80H220 M0 112H220"/>
+    <path d="M0 0V160H220" stroke="#52657a" fill="none"/>
+    <path d="M0 0L66 48" stroke="#718498" stroke-width="2" stroke-dasharray="5 4"/>
+    <path d="M0 48H66L220 160" stroke="#04695f" fill="none" stroke-width="3.5"/>
+    <circle cx="66" cy="48" r="4" fill="#04695f"/>
+    <g text-anchor="end">
+      <text x="-10" y="53" class="green">−0.8</text>
+      <text x="-10" y="85">−1.0</text>
+      <text x="-10" y="117">−1.2</text>
+    </g>
+    <g text-anchor="middle">
+      <text x="66" y="181" class="green strong">0.8</text>
+      <text x="110" y="181">1.0</text>
+      <text x="154" y="181">1.2</text>
+      <text x="232" y="165">ρ</text>
+      <text x="110" y="208" class="green strong">ρ &lt; 0.8 时，目标保持 −0.8</text>
+    </g>
+  </g>
+</svg>
