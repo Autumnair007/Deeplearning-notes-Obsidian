@@ -14,7 +14,7 @@
   </style>
   <rect x="1" y="1" width="658" height="353" rx="12" fill="#fff" stroke="#cddae6"/>
   <text x="24" y="36" class="heading">概率比超过阈值后，哪一侧的目标变平？</text>
-  <text x="24" y="65" class="note">横轴为新旧概率比 ρ，纵轴为单词元目标值。取 ε = 0.2，虚线表示未截断的延长线。</text>
+  <text x="24" y="65" class="note">横轴为新旧概率比 ρ，纵轴为单步策略目标值。取 ε = 0.2，虚线表示未截断的延长线。</text>
 
   <!-- Each plot spans 0.5 to 1.5 in x and one unit in y. -->
   <g transform="translate(74 129)">

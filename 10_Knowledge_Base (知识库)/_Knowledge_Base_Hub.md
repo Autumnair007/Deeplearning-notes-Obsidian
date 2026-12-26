@@ -5,13 +5,15 @@ status: "done"
 ---
 # 知识层 (10_Knowledge_Base)
 
-> **核心原则**: 此处存放的是“放之四海而皆准”的知识原子。它们是构成你所有上层建筑（应用领域、项目实践）的最基础、最纯粹的砖块。
+数学基础、学习范式和常用模型机制按主题归档。下列入口可直接查阅通用推导，具体模型和任务中的用法见[应用领域](../20_Areas%20(应用领域)/_Areas_Hub.md)。
 
 ## 常用入口
 
 - [仓库首页](../README.md)
 - [监督与学习范式](2_ML_Concepts%20%28%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E6%A6%82%E5%BF%B5%29/supervised_learning_concepts%28%E7%9B%91%E7%9D%A3%E5%AD%A6%E4%B9%A0%E6%A6%82%E5%BF%B5%29.md)
-- [Transformer机制](4_DL_Models_And_Mechanisms%20%28%E6%A8%A1%E5%9E%8B%E4%B8%8E%E6%9C%BA%E5%88%B6%29/Transformer/transformer_notes.md)
+- [强化学习](2_ML_Concepts%20(机器学习概念)/reinforcement_learning(强化学习).md) · 以四步搜索为例，比较回报、价值与优势，再推导策略梯度、GAE 和 PPO 的截断目标。
+- [语言模型的交叉熵损失](3_DL_Core_Concepts%20(深度学习核心概念)/cross_entropy_loss_for_language_models%5B交叉熵损失(语言模型)%5D.md) · 从类别概率推导序列负对数似然，计算 logits 的梯度，比较按词元和按样本平均的差别。
+- [Transformer 机制](4_DL_Models_And_Mechanisms%20%28%E6%A8%A1%E5%9E%8B%E4%B8%8E%E6%9C%BA%E5%88%B6%29/Transformer/transformer_notes.md)
 - [研究算子库](5_Research_Operators%20%28%E7%A0%94%E7%A9%B6%E7%AE%97%E5%AD%90%E5%BA%93%29/_Research_Operators_Hub.md)
 
 ---
@@ -20,8 +22,9 @@ status: "done"
 
 利用 Dataview 插件，这里会自动追踪你的学习进度。
 
-### 📝 待办知识点 
-这里列出了所有你标记为 `status: "todo"` 和 `status: "in-progress"`的笔记，提醒你接下来要攻克的知识点。
+### 📝 待办知识点
+
+列出整理状态为 `todo` 或 `in-progress` 的笔记。
 
 ```dataview
 LIST
